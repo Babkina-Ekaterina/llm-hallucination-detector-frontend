@@ -1,0 +1,4309 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+  --surface-3: #eef1f4;
+  --line: #d8dde4;
+  --line-2: #e7ebf0;
+  --text: #171b22;
+  --muted: #5f6875;
+  --faint: #8c96a3;
+  --accent: #234b6d;
+  --accent-2: #163650;
+  --accent-soft: #eaf1f7;
+  --danger: #9f2f2f;
+  --danger-soft: #faeeee;
+  --warning: #8a5b12;
+  --warning-soft: #fbf3df;
+  --success: #256b49;
+  --success-soft: #e8f4ee;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 10px 24px rgba(23, 27, 34, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(216, 221, 228, 0.35) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(216, 221, 228, 0.35) 1px, transparent 1px),
+    var(--bg);
+  background-size: 34px 34px;
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.app-container {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 0 0 44px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) auto minmax(220px, 1fr);
+  gap: 20px;
+  align-items: center;
+  min-height: 62px;
+  padding: 10px 0;
+  background: rgba(244, 245, 247, 0.96);
+  border-bottom: 1px solid transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, min-height 0.18s ease, padding 0.18s ease;
+  backdrop-filter: blur(10px);
+}
+
+.topbar-scrolled {
+  min-height: 52px;
+  padding: 6px 0;
+  background: rgba(244, 245, 247, 0.82);
+  border-bottom-color: var(--line);
+}
+
+.brand-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand-title,
+.brand-subtitle {
+  display: block;
+}
+
+.brand-title {
+  color: var(--text);
+  font-weight: 760;
+  letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
+  margin-top: -1px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.top-nav,
+.top-actions,
+.hero-actions,
+.detail-actions,
+.account-actions,
+.filter-actions,
+.analysis-row-actions,
+.prompt-actions,
+.prompt-action-buttons,
+.archive-toolbar,
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-nav {
+  justify-content: center;
+}
+
+.top-actions {
+  justify-content: flex-end;
+}
+
+.nav-link,
+.ghost-button,
+.button,
+.session-chip,
+.auth-tab,
+.icon-button,
+.page-number {
+  min-height: 34px;
+  border-radius: 8px;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.ghost-button:hover,
+.session-chip:hover,
+.auth-tab:hover,
+.page-number:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.nav-link-active,
+.auth-tab-active,
+.page-number-active {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--line);
+}
+
+.button {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  font-weight: 650;
+}
+
+.button:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+.button:disabled,
+.ghost-button:disabled,
+.icon-button:disabled,
+.page-number:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ghost-button {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.danger-ghost {
+  color: var(--danger);
+  border-color: #e4c5c5;
+}
+
+.danger-ghost:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.small-primary,
+.small-action {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.session-chip {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.muted-session-chip {
+  color: var(--muted);
+}
+
+.page-transition {
+  animation: page-in 0.18s ease;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-page,
+.analysis-page,
+.history-page,
+.detail-page,
+.account-page {
+  padding-top: 28px;
+}
+
+.page-label,
+.hero-kicker,
+.result-eyebrow,
+.detail-index,
+.claim-card-title {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+.home-document {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.7fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.home-main,
+.home-side,
+.feature-card,
+.page-card,
+.analysis-workspace,
+.empty-report,
+.result,
+.panel,
+.summary-card,
+.signal-card,
+.claim-card,
+.source-result-card,
+.evidence-card,
+.account-card,
+.stat-card,
+.analysis-row,
+.pagination,
+.archive-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.home-main,
+.home-side,
+.page-card,
+.analysis-workspace,
+.empty-report,
+.result,
+.panel,
+.account-card,
+.archive-toolbar {
+  padding: 22px;
+}
+
+.home-main {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.home-main h1,
+.page-head h1,
+.auth-copy h1,
+.empty-report h2,
+.result-heading,
+.account-card h2,
+.filter-modal h2 {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+}
+
+.home-main h1 {
+  font-size: clamp(2.1rem, 4vw, 4.4rem);
+  line-height: 0.96;
+  max-width: 780px;
+}
+
+.home-main p {
+  max-width: 720px;
+  margin: 18px 0 28px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.home-side {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.side-row {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 21px 18px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.side-row:last-child {
+  border-bottom: 0;
+}
+
+.side-row span {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.side-row strong {
+  font-size: 16px;
+}
+
+.feature-grid,
+.stats-grid,
+.summary-grid,
+.account-grid,
+.detail-meta-grid,
+.signal-grid,
+.source-result-grid,
+.check-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature-card,
+.stat-card,
+.summary-card,
+.signal-card,
+.claim-card,
+.evidence-card,
+.source-result-card {
+  padding: 16px;
+}
+
+.feature-card h3,
+.stat-card span,
+.summary-label,
+.signal-title,
+.detail-block-title,
+.section-title,
+.source-result-title,
+.source-best-title {
+  margin: 0;
+  color: var(--text);
+  font-weight: 720;
+}
+
+.feature-card p,
+.panel-subtitle,
+.result-subheading,
+.muted-text,
+.detail-paragraph,
+.claim-card-expl,
+.candidate-summary {
+  color: var(--muted);
+}
+
+.page-head,
+.result-header,
+.panel-header,
+.claim-card-top,
+.source-result-head,
+.detail-topline,
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.page-head {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.analysis-status-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.status-dot-ok {
+  background: var(--success);
+}
+
+.status-dot-warn {
+  background: var(--warning);
+}
+
+.analysis-workspace {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.35fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.prompt-panel {
+  min-width: 0;
+}
+
+.prompt-actions {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.save-state {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.input,
+.textarea,
+.select-selected {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 11px;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.input:focus,
+.textarea:focus,
+.select-selected.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(35, 75, 109, 0.09);
+}
+
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.select-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+}
+
+.select-selected::after {
+  content: "▾";
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.select-items {
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.select-item {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.select-item:hover,
+.select-item.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.form-notice {
+  margin-top: 12px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.form-notice-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.form-notice-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: #e5c5c5;
+}
+
+.form-notice-error .form-notice-dot {
+  background: var(--danger);
+}
+
+.form-notice-success {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: #c6ded1;
+}
+
+.form-notice-success .form-notice-dot {
+  background: var(--success);
+}
+
+.button-loading-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  border-radius: 999px;
+  animation: spin 0.8s linear infinite;
+}
+
+.dark-spinner {
+  border-color: rgba(23, 27, 34, 0.2);
+  border-top-color: var(--accent);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(320px, 0.65fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.auth-copy,
+.auth-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+
+.auth-tab {
+  border-radius: 7px;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.account-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.7fr);
+}
+
+.account-card {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.profile-row span {
+  color: var(--muted);
+}
+
+.profile-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.history-page {
+  display: grid;
+  gap: 14px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.archive-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 12px;
+}
+
+.history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.analysis-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  padding: 16px;
+}
+
+.row-check {
+  margin: 4px 0 0;
+}
+
+.row-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.analysis-row-top,
+.analysis-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.analysis-row h3 {
+  margin: 11px 0 6px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.analysis-row p {
+  margin: 0 0 11px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.analysis-row-actions {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 12px;
+}
+
+.page-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.pagination-total {
+  color: var(--muted);
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 27, 34, 0.38);
+  backdrop-filter: blur(2px);
+}
+
+.filter-modal {
+  position: relative;
+  width: min(880px, 100%);
+  max-height: min(82vh, 780px);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(23, 27, 34, 0.22);
+  padding: 20px;
+}
+
+.icon-button {
+  width: 34px;
+  padding: 0;
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.filter-section {
+  border-top: 1px solid var(--line-2);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.filter-section h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wide-filter {
+  grid-column: span 2;
+}
+
+.modal-actions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line-2);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.centered-state,
+.access-card {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 180px;
+  text-align: center;
+}
+
+.empty-report {
+  padding: 22px;
+  text-align: center;
+}
+
+.empty-report h2 {
+  font-size: 22px;
+}
+
+.result {
+  margin-top: 18px;
+}
+
+.result-header {
+  margin-bottom: 18px;
+}
+
+.result-heading {
+  font-size: 26px;
+}
+
+.result-subheading,
+.panel-subtitle {
+  display: none;
+}
+
+.result-header-badges,
+.summary-tags,
+.signal-tags,
+.claim-card-tags,
+.sentence-chip-meta,
+.check-card-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.summary-value {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+
+.summary-footnote {
+  margin-top: 6px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.result-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
+  gap: 16px;
+}
+
+.panel {
+  margin-bottom: 16px;
+}
+
+.full-answer-box {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 16px;
+  max-height: 320px;
+  overflow: auto;
+  word-break: break-word;
+}
+
+.response-heatmap,
+.claim-list,
+.claim-cards,
+.evidence-cards,
+.breakdown-list,
+.source-candidate-list {
+  display: grid;
+  gap: 10px;
+}
+
+.sentence-chip {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-left-width: 5px;
+  border-radius: 10px;
+  padding: 13px;
+  cursor: pointer;
+  background: var(--surface);
+}
+
+.sentence-chip-low {
+  border-left-color: var(--success);
+}
+
+.sentence-chip-medium {
+  border-left-color: var(--warning);
+}
+
+.sentence-chip-high {
+  border-left-color: var(--danger);
+}
+
+.sentence-chip-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.sentence-chip-text {
+  display: block;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.sentence-chip-meta {
+  margin-top: 10px;
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.9fr) minmax(160px, 1.3fr) 64px;
+  gap: 12px;
+  align-items: center;
+}
+
+.breakdown-label {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.breakdown-bar-track {
+  height: 8px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.breakdown-bar {
+  height: 100%;
+}
+
+.breakdown-bar-low {
+  background: var(--success);
+}
+
+.breakdown-bar-medium {
+  background: var(--warning);
+}
+
+.breakdown-bar-high {
+  background: var(--danger);
+}
+
+.breakdown-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.signal-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.signal-profile-section {
+  margin-bottom: 16px;
+}
+
+.signal-profile-secondary {
+  margin-top: 12px;
+}
+
+.signal-consistency-card {
+  margin-top: 16px;
+}
+
+.signal-metric {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 760;
+}
+
+.signal-submetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.signal-submetrics span {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.sticky-panel {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 88px);
+  overflow: auto;
+}
+
+.sentence-detail {
+  display: grid;
+  gap: 14px;
+}
+
+.detail-sentence-card,
+.detail-meta-item,
+.claim-chip,
+.source-best-block,
+.source-candidate-item,
+.check-card,
+.check-issue {
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.detail-meta-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detail-meta-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.detail-meta-value {
+  font-weight: 650;
+}
+
+.detail-block + .detail-block {
+  margin-top: 14px;
+}
+
+.external-source-claims {
+  gap: 14px;
+}
+
+.external-claim-card {
+  border-left: 5px solid var(--line);
+}
+
+.source-result-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.source-result-head {
+  align-items: center;
+}
+
+.source-best-block {
+  margin-top: 10px;
+}
+
+.source-best-title,
+.candidate-summary,
+.claim-card-text,
+.detail-paragraph,
+.evidence-card {
+  overflow-wrap: anywhere;
+}
+
+.claim-card-text {
+  margin: 10px 0;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.type-tag,
+.mini-tag,
+.badge,
+.meta-pill,
+.sentence-flag,
+.detail-score,
+.claim-risk,
+.sentence-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.type-tag,
+.mini-tag {
+  background: var(--surface-2);
+  color: var(--accent);
+  border-color: var(--line-2);
+}
+
+.muted-tag {
+  color: var(--muted);
+}
+
+.meta-pill,
+.badge-neutral {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: var(--line-2);
+}
+
+.badge-danger,
+.meta-pill-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: #e5c5c5;
+}
+
+.badge-success,
+.meta-pill-success,
+.source-result-head .badge-success,
+.external-claim-card .badge-success {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: #bddacb;
+}
+
+.score-low {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.score-medium {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.score-high {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.score-low,
+.score-medium,
+.score-high {
+  font-weight: 760;
+  padding: 5px 9px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.check-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.check-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.check-card-notes,
+.check-issue-body {
+  color: var(--muted);
+}
+
+.diagnostic-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 1024px) {
+  .topbar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .top-nav,
+  .top-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .home-document,
+  .analysis-workspace,
+  .result-layout,
+  .account-grid,
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid,
+  .stats-grid,
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sticky-panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+  }
+
+  .home-main,
+  .home-side,
+  .page-card,
+  .analysis-workspace,
+  .empty-report,
+  .result,
+  .panel,
+  .account-card,
+  .filter-modal {
+    padding: 16px;
+  }
+
+  .home-main h1 {
+    font-size: 2.3rem;
+  }
+
+  .summary-grid,
+  .stats-grid,
+  .feature-grid,
+  .signal-grid,
+  .detail-meta-grid,
+  .check-grid,
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide-filter {
+    grid-column: span 1;
+  }
+
+  .archive-toolbar,
+  .toolbar-left,
+  .toolbar-right,
+  .prompt-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .analysis-row {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-row-actions {
+    flex-direction: row;
+  }
+
+  .breakdown-row {
+    grid-template-columns: 1fr;
+  }
+
+  .breakdown-value {
+    text-align: left;
+  }
+
+  .modal-layer {
+    padding: 10px;
+  }
+
+  .filter-modal {
+    max-height: 88vh;
+  }
+}
+
+
+/* === V3.1: выравнивание интерфейса и нормальные поля фильтров === */
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.topbar {
+  align-items: center;
+}
+
+.topbar-scrolled {
+  box-shadow: 0 10px 28px rgba(23, 27, 34, 0.06);
+}
+
+.page-head {
+  align-items: center;
+}
+
+.page-head h1 {
+  line-height: 1.1;
+}
+
+.analysis-workspace {
+  align-items: start;
+}
+
+.analysis-workspace > div:first-child {
+  min-width: 0;
+}
+
+.prompt-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.prompt-actions {
+  justify-content: flex-end;
+}
+
+.prompt-action-buttons {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.prompt-action-buttons .button,
+.prompt-action-buttons .ghost-button {
+  min-width: 150px;
+}
+
+.empty-report {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.empty-report h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 620;
+  color: var(--muted);
+}
+
+.archive-toolbar {
+  align-items: center;
+}
+
+.toolbar-left,
+.toolbar-right {
+  flex-wrap: wrap;
+}
+
+.analysis-row {
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.analysis-row:hover {
+  border-color: #c6ced8;
+  background: #fdfdfd;
+}
+
+.analysis-row-actions .button,
+.analysis-row-actions .ghost-button {
+  width: 100%;
+}
+
+.filter-modal {
+  padding: 0;
+}
+
+.modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-items: center;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-section {
+  padding: 18px 20px 0;
+  margin: 0;
+  border-top: 0;
+}
+
+.filter-section + .filter-section {
+  margin-top: 4px;
+}
+
+.filter-section h3 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 13px;
+  font-weight: 720;
+  color: var(--text);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.filter-field > label,
+.filter-field label {
+  font-weight: 500;
+}
+
+.filter-field .custom-select label {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.filter-field .custom-select {
+  margin: 0;
+}
+
+.filter-field .select-selected,
+.filter-field .input {
+  min-height: 38px;
+  background: #fff;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.filter-field input::placeholder,
+.filter-field textarea::placeholder,
+.input::placeholder,
+.textarea::placeholder {
+  color: #a7b0bc;
+  font-weight: 400;
+}
+
+.filter-field select.input {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.modal-actions {
+  position: sticky;
+  bottom: 0;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.source-result-head .badge-success,
+.source-result-card .badge-success,
+.external-claim-card .badge-success,
+.badge-success {
+  background: var(--success-soft) !important;
+  color: var(--success) !important;
+  border-color: #bddacb !important;
+}
+
+.result {
+  padding: 20px;
+}
+
+.result-header {
+  align-items: flex-start;
+}
+
+.summary-grid {
+  gap: 12px;
+}
+
+.summary-card {
+  min-height: 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel-header {
+  margin-bottom: 14px;
+}
+
+.result-layout {
+  align-items: start;
+}
+
+.result-main,
+.result-side {
+  min-width: 0;
+}
+
+.signal-grid,
+.source-result-grid {
+  gap: 12px;
+}
+
+.claim-card,
+.source-result-card,
+.signal-card,
+.evidence-card {
+  box-shadow: none;
+}
+
+.pagination {
+  margin-top: 2px;
+}
+
+.page-number {
+  min-width: 36px;
+}
+
+.auth-form label,
+.account-card label,
+.analysis-workspace label {
+  font-weight: 620;
+}
+
+.auth-form .input::placeholder,
+.account-card .input::placeholder {
+  color: #a7b0bc;
+}
+
+.profile-row:last-of-type {
+  border-bottom: 0;
+}
+
+@media (min-width: 1025px) {
+  .analysis-workspace {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .history-list {
+    min-height: 120px;
+  }
+}
+
+@media (max-width: 760px) {
+  .prompt-action-buttons,
+  .analysis-row-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .prompt-action-buttons .button,
+  .prompt-action-buttons .ghost-button {
+    width: 100%;
+  }
+
+  .modal-head,
+  .filter-section,
+  .modal-actions {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+
+/* === V4: выравнивание страниц и облегчение интерфейса === */
+
+.page-label,
+.result-eyebrow {
+  display: none !important;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.topbar {
+  grid-template-columns: minmax(270px, 1fr) auto minmax(220px, 1fr);
+}
+
+.home-page,
+.analysis-page,
+.history-page,
+.account-page,
+.detail-page {
+  padding-top: 22px;
+}
+
+.home-document {
+  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.home-main {
+  min-height: 360px;
+  padding: 28px;
+}
+
+.home-main h1 {
+  margin-top: 0;
+}
+
+.home-main p {
+  margin-bottom: 0;
+}
+
+.pipeline-panel {
+  padding: 0;
+}
+
+.pipeline-row {
+  grid-template-columns: 52px 1fr;
+  align-items: start;
+  padding: 18px 20px;
+}
+
+.pipeline-row strong {
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.pipeline-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.feature-grid {
+  gap: 16px;
+}
+
+.feature-card {
+  min-height: 132px;
+}
+
+.feature-card p {
+  margin-bottom: 0;
+}
+
+.archive-headline,
+.analysis-topline {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.analysis-workspace {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.analysis-form-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.analysis-form-grid > div:first-child {
+  min-width: 0;
+}
+
+.prompt-panel {
+  min-width: 0;
+}
+
+.prompt-actions {
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+
+.prompt-action-buttons {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.prompt-action-buttons .ghost-button,
+.prompt-action-buttons .button {
+  min-width: 148px;
+}
+
+.textarea {
+  min-height: 132px;
+}
+
+.empty-report {
+  min-height: 138px;
+  margin-top: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.empty-report h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 560;
+}
+
+.result {
+  padding: 18px;
+}
+
+.result-header {
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+.result-heading {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.result-header-badges {
+  align-items: flex-start;
+}
+
+.summary-grid {
+  gap: 12px;
+  align-items: stretch;
+}
+
+.summary-card {
+  min-height: 116px;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.summary-value {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-value.score-low,
+.summary-value.score-medium,
+.summary-value.score-high {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: max-content;
+  align-self: flex-start;
+}
+
+.summary-card .summary-tags,
+.compact-summary-tags {
+  align-items: flex-start;
+  align-content: flex-start;
+  margin-top: 0;
+}
+
+.summary-card .summary-tags .type-tag,
+.compact-summary-tags .type-tag {
+  max-width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.breakdown-label {
+  color: #46515e;
+  font-weight: 520;
+  font-size: 13px;
+}
+
+.breakdown-value {
+  color: #5f6875;
+  font-weight: 560;
+}
+
+.breakdown-bar-track {
+  height: 7px;
+  background: #eef1f4;
+}
+
+.breakdown-bar-low {
+  background: #78a88f;
+}
+
+.breakdown-bar-medium {
+  background: #c8a35a;
+}
+
+.breakdown-bar-high {
+  background: #c87878;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel-header {
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 1rem;
+}
+
+.detail-block {
+  margin-top: 18px;
+}
+
+.detail-block:first-child {
+  margin-top: 0;
+}
+
+.detail-block + .detail-block {
+  margin-top: 22px;
+}
+
+.detail-block-title {
+  margin: 0 0 12px !important;
+  line-height: 1.35;
+}
+
+.claim-list,
+.claim-cards,
+.evidence-cards,
+.response-heatmap,
+.breakdown-list {
+  gap: 12px;
+}
+
+.external-claim-card .claim-card-tags,
+.claim-card-tags {
+  margin-bottom: 16px !important;
+}
+
+.source-result-grid {
+  margin-top: 16px;
+}
+
+.source-best-block {
+  margin-top: 12px;
+}
+
+.signal-profile-section {
+  margin-bottom: 22px;
+}
+
+.signal-profile-section .detail-block-title {
+  margin-bottom: 12px !important;
+}
+
+.signal-grid {
+  gap: 12px;
+}
+
+.account-grid {
+  align-items: start;
+}
+
+.account-card {
+  padding: 20px;
+  gap: 14px;
+}
+
+.account-card h2 {
+  margin: 0 0 4px;
+}
+
+.profile-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 12px 0;
+}
+
+.profile-row strong {
+  text-align: left;
+}
+
+.account-actions {
+  margin-top: 4px;
+  justify-content: flex-start;
+}
+
+.archive-toolbar {
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar-left,
+.toolbar-right {
+  gap: 8px;
+}
+
+.analysis-row {
+  grid-template-columns: 24px minmax(0, 1fr) 118px;
+  gap: 14px;
+  padding: 16px;
+}
+
+.analysis-row-actions {
+  align-items: stretch;
+}
+
+.analysis-row-actions .button,
+.analysis-row-actions .ghost-button {
+  width: 100%;
+}
+
+.filter-modal {
+  padding: 0;
+}
+
+.modal-head {
+  padding: 18px 20px;
+}
+
+.filter-field,
+.filter-field .custom-select label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500 !important;
+}
+
+.filter-field label,
+.filter-field > label {
+  font-weight: 500 !important;
+}
+
+.filter-field .input,
+.filter-field .select-selected,
+.filter-field select.input {
+  font-weight: 400;
+}
+
+.input::placeholder,
+.textarea::placeholder,
+.filter-field input::placeholder {
+  color: #a8b1bd;
+  font-weight: 400;
+}
+
+.badge-success,
+.meta-pill-success,
+.source-result-head .badge-success,
+.source-result-card .badge-success,
+.external-claim-card .badge-success {
+  background: var(--success-soft) !important;
+  color: var(--success) !important;
+  border-color: #bddacb !important;
+}
+
+@media (max-width: 1024px) {
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .home-document,
+  .analysis-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-row {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .analysis-row-actions {
+    grid-column: 2;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-main {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .pipeline-row {
+    grid-template-columns: 42px 1fr;
+    padding: 16px;
+  }
+
+  .analysis-form-grid {
+    padding: 14px;
+  }
+
+  .archive-headline,
+  .analysis-topline {
+    justify-content: flex-start;
+  }
+
+  .analysis-row {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-row-actions {
+    grid-column: auto;
+    flex-direction: column;
+  }
+
+  .profile-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+
+/* === V5: главная страница и простой логотип === */
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+}
+
+.brand-title {
+  letter-spacing: -0.02em;
+}
+
+.pipeline-row p,
+.feature-card p,
+.home-main p {
+  text-wrap: pretty;
+}
+
+.feature-card {
+  min-height: 124px;
+}
+
+.pipeline-row {
+  min-height: 86px;
+}
+
+
+/* === Auth layout fix === */
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 22px;
+}
+
+.auth-form {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+}
+
+.auth-form h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.form-field .input {
+  margin: 0;
+}
+
+.auth-tabs {
+  margin: 4px 0 2px;
+}
+
+.auth-submit {
+  margin-top: 4px;
+}
+
+@media (max-width: 760px) {
+  .auth-page {
+    padding-top: 14px;
+  }
+
+  .auth-form {
+    padding: 18px;
+  }
+}
+
+
+/* === Profile page fix === */
+
+.account-page {
+  padding-top: 22px;
+}
+
+.account-grid-balanced {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.account-card {
+  min-height: 100%;
+}
+
+.account-profile-card,
+.account-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.account-profile-card h2,
+.account-info-card h2,
+.delete-profile-form h3 {
+  margin: 0;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.form-field .input {
+  margin: 0;
+}
+
+.account-profile-card .auth-submit {
+  margin-top: 0;
+  align-self: flex-start;
+  min-width: 150px;
+}
+
+.profile-row {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.profile-row span {
+  color: var(--muted);
+}
+
+.profile-row strong {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.account-separator {
+  height: 1px;
+  background: var(--line-2);
+  margin: 2px 0;
+}
+
+.delete-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.account-actions {
+  margin-top: 0;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .account-grid-balanced {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* === Profile and home spacing fix === */
+
+.account-page {
+  padding-top: 22px;
+}
+
+.account-grid-balanced {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.account-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.account-profile-card,
+.account-info-card,
+.delete-profile-card {
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.account-profile-card h2,
+.account-info-card h2,
+.delete-profile-card h2 {
+  margin: 0 0 2px;
+  line-height: 1.15;
+}
+
+.compact-field {
+  gap: 5px;
+}
+
+.compact-field label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.compact-field .input {
+  margin: 0;
+}
+
+.account-profile-card .auth-submit {
+  margin-top: 2px;
+  align-self: flex-start;
+  min-width: 150px;
+}
+
+.profile-row {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.profile-row:first-of-type {
+  padding-top: 2px;
+}
+
+.profile-row:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.profile-row span {
+  color: var(--muted);
+}
+
+.profile-row strong {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.account-actions {
+  margin-top: 4px;
+  justify-content: flex-start;
+}
+
+.delete-profile-card {
+  border-color: #e4c5c5;
+  background: #fff;
+}
+
+.delete-profile-button {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feature-card h3 {
+  margin-bottom: 0;
+}
+
+.feature-card p {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .account-grid-balanced {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* === Profile delete message spacing fix V2 ===
+   Актуальная разметка использует .delete-profile-card, а не .delete-profile-form.
+   Поэтому убираем лишний margin у уведомления и делаем одинаковые промежутки:
+   поле -> ошибка -> кнопка.
+*/
+
+.delete-profile-card {
+  gap: 12px !important;
+}
+
+.delete-profile-card .form-notice {
+  margin: 0 !important;
+}
+
+.delete-profile-card .delete-profile-button {
+  margin-top: 0 !important;
+}
+
+.delete-profile-card .compact-field {
+  margin-bottom: 0 !important;
+}
+
+
+/* === Check page layout fix === */
+
+/* 1. Form: one compact working panel instead of two scattered columns */
+.analysis-page {
+  padding-top: 22px;
+}
+
+.check-input-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.check-input-head {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+.check-model-field {
+  min-width: 0;
+}
+
+.check-input-head .analysis-status-card {
+  justify-self: end;
+  margin-bottom: 1px;
+}
+
+.prompt-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.check-textarea,
+.prompt-panel .textarea {
+  min-height: 170px;
+  margin: 0;
+}
+
+.prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+}
+
+.prompt-actions .button,
+.prompt-actions .ghost-button {
+  min-width: 150px;
+}
+
+/* 2. Dropdown: larger arrow, spacing, selected/hover states do not merge */
+.select-selected {
+  position: relative;
+  padding-right: 42px;
+}
+
+.select-selected::after {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  content: "▾";
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.select-items {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+}
+
+.select-item {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.select-item.selected {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.select-item:not(.selected):hover {
+  background: var(--surface-3);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+/* 3. Most likely types: center text inside the tag frame */
+.summary-card .summary-tags .type-tag,
+.compact-summary-tags .type-tag {
+  justify-content: center !important;
+  text-align: center !important;
+  align-items: center;
+}
+
+/* Percentage pill should stay content-width */
+.summary-value.score-low,
+.summary-value.score-medium,
+.summary-value.score-high {
+  width: fit-content !important;
+  align-self: flex-start;
+}
+
+/* 4. "Подозрительно" tag should look like other tags */
+.sentence-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 91, 18, 0.24);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* 5. Inspector top row: sentence index and percent on one level */
+.detail-topline {
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detail-index {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  line-height: 1;
+}
+
+.detail-score {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+/* 6. Inspector inner blocks: reduce excessive vertical gaps */
+.sentence-detail {
+  gap: 12px;
+}
+
+.sentence-detail .detail-block {
+  margin-top: 12px;
+}
+
+.sentence-detail .detail-block:first-child {
+  margin-top: 0;
+}
+
+.sentence-detail .detail-block + .detail-block {
+  margin-top: 12px;
+}
+
+.sentence-detail .detail-block-title {
+  margin: 0 0 8px !important;
+}
+
+.sentence-detail .claim-list,
+.sentence-detail .claim-cards,
+.sentence-detail .evidence-cards {
+  gap: 9px;
+}
+
+/* 7-8. External sources: smaller article title and centered score spacing */
+.source-result-title {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.source-best-title {
+  font-size: 13px !important;
+  font-weight: 640 !important;
+  line-height: 1.45;
+  color: #3f4955;
+}
+
+.source-best-block,
+.compact-source-best {
+  gap: 9px;
+}
+
+.source-best-block .mini-tag,
+.compact-source-best .mini-tag {
+  margin-top: 3px;
+  margin-bottom: 3px;
+}
+
+.external-claim-card .claim-card-tags,
+.claim-card-tags {
+  margin-bottom: 18px !important;
+}
+
+/* 9. Signals: move values lower inside each card */
+.signal-grid > .signal-card {
+  gap: 14px;
+}
+
+.signal-grid .signal-title {
+  margin-bottom: 2px;
+}
+
+.signal-grid .signal-tags {
+  margin-top: 4px;
+}
+
+/* 10. Signal consistency: make distance around percentage balanced */
+.signal-consistency-card {
+  display: grid;
+  gap: 10px;
+}
+
+.signal-consistency-card .signal-title {
+  margin-bottom: 0;
+}
+
+.signal-consistency-card .signal-metric {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.signal-consistency-card .signal-submetrics {
+  margin-top: 0;
+}
+
+.breakdown-label {
+  font-size: 13px;
+  font-weight: 520;
+  color: #46515e;
+}
+
+.breakdown-value {
+  font-weight: 560;
+  color: #5f6875;
+}
+
+@media (max-width: 800px) {
+  .check-input-head {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .check-input-head .analysis-status-card {
+    justify-self: start;
+  }
+
+  .prompt-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .prompt-actions .button,
+  .prompt-actions .ghost-button {
+    width: 100%;
+  }
+}
+
+
+/* === Check page layout fix V2 === */
+
+/* 1. Форма проверки: селект без label, статус в верхнем правом углу, кнопки слева */
+.check-input-card {
+  position: relative;
+  padding: 48px 18px 18px !important;
+}
+
+.check-input-head {
+  display: block !important;
+  margin-bottom: 14px !important;
+}
+
+.check-model-field {
+  width: min(360px, 100%);
+}
+
+.check-model-field > div > label,
+.check-model-field label:empty {
+  display: none !important;
+}
+
+.check-input-head .analysis-status-card {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  justify-self: auto;
+  margin: 0;
+}
+
+.prompt-actions {
+  justify-content: flex-start !important;
+}
+
+.prompt-actions .button,
+.prompt-actions .ghost-button {
+  min-width: 150px;
+}
+
+/* 2. Метка "Подозрительно": более выразительный оранжевый */
+.sentence-flag {
+  border-color: rgba(234, 88, 12, 0.28) !important;
+  background: rgba(255, 237, 213, 0.95) !important;
+  color: #c2410c !important;
+}
+
+/* 3. Инспектор: номер предложения и процент ровно по центру своих плашек */
+.detail-topline {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between;
+  min-height: 36px;
+}
+
+.detail-index,
+.detail-score,
+.detail-topline .score-low,
+.detail-topline .score-medium,
+.detail-topline .score-high {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+  min-height: 30px;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+  vertical-align: middle;
+}
+
+/* 4. Инспектор: меньше расстояния между секциями, метки в разборе утверждений ниже */
+.sentence-detail {
+  gap: 10px !important;
+}
+
+.sentence-detail .detail-block {
+  margin-top: 10px !important;
+}
+
+.sentence-detail .detail-block + .detail-block {
+  margin-top: 10px !important;
+}
+
+.sentence-detail .detail-block-title {
+  margin: 0 0 6px !important;
+}
+
+.sentence-detail .claim-card-top {
+  align-items: center !important;
+  margin-bottom: 12px;
+}
+
+.sentence-detail .claim-card-top .badge,
+.sentence-detail .claim-card-top .type-tag {
+  align-self: center;
+  transform: translateY(3px);
+}
+
+.sentence-detail .claim-card-tags .badge,
+.sentence-detail .claim-card-tags .type-tag,
+.sentence-detail .claim-card-tags .mini-tag {
+  transform: translateY(3px);
+}
+
+/* 5. Внешние источники: нормальный размер заголовков, оценка ровно между текстами */
+.source-result-title {
+  font-size: 15px !important;
+  font-weight: 720 !important;
+  line-height: 1.35;
+}
+
+.source-best-title {
+  font-size: 14px !important;
+  font-weight: 680 !important;
+  line-height: 1.45;
+  color: #2f3945;
+}
+
+.source-best-block,
+.compact-source-best {
+  gap: 10px !important;
+}
+
+.source-best-block .mini-tag,
+.compact-source-best .mini-tag {
+  margin-top: 6px !important;
+  margin-bottom: 6px !important;
+  align-self: flex-start;
+}
+
+.candidate-summary {
+  margin-top: 0 !important;
+}
+
+.external-claim-card .claim-card-tags,
+.claim-card-tags {
+  margin-bottom: 18px !important;
+}
+
+/* 6. Сигналы: значения ниже названий, "Персоны" заменено в компоненте на "Личности" */
+.signal-grid > .signal-card {
+  gap: 16px !important;
+}
+
+.signal-grid .signal-title {
+  margin-bottom: 4px !important;
+}
+
+.signal-grid .signal-tags {
+  margin-top: 6px !important;
+}
+
+/* 7. Согласованность сигналов: процент ближе к заголовку, расстояния сбалансированы */
+.signal-consistency-card {
+  display: grid !important;
+  gap: 8px !important;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.signal-consistency-card .signal-title {
+  margin: 0 !important;
+}
+
+.signal-consistency-card .signal-metric {
+  margin: 0 !important;
+  line-height: 1.05 !important;
+}
+
+.signal-consistency-card .signal-submetrics {
+  margin-top: 2px !important;
+}
+
+/* Выпадающий список: сохраняем контраст выбранного и наведенного вариантов */
+.select-item.selected {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: var(--accent) !important;
+}
+
+.select-item:not(.selected):hover {
+  background: #eef1f4 !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+@media (max-width: 800px) {
+  .check-input-card {
+    padding-top: 62px !important;
+  }
+
+  .check-input-head .analysis-status-card {
+    left: 14px;
+    right: auto;
+  }
+
+  .check-model-field {
+    width: 100%;
+  }
+}
+
+
+/* === Check page layout fix V3 === */
+
+/* 1. Select placeholder without top gap; buttons swapped in JSX and aligned left */
+.check-input-card {
+  padding-top: 46px !important;
+}
+
+.check-input-head {
+  margin-bottom: 12px !important;
+}
+
+.check-model-field {
+  width: min(360px, 100%);
+}
+
+.check-model-field label,
+.check-model-field > div > label {
+  display: none !important;
+  margin: 0 !important;
+  height: 0 !important;
+}
+
+.check-model-field .custom-select {
+  margin: 0 !important;
+}
+
+.check-model-field .select-selected {
+  color: var(--muted);
+}
+
+.check-model-field .select-selected:not(.active) {
+  min-height: 42px;
+}
+
+.prompt-actions {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+
+.prompt-actions .button {
+  order: 1;
+}
+
+.prompt-actions .ghost-button {
+  order: 2;
+}
+
+/* 2. Inspector: sentence number on one row with the inspector title */
+.inspector-panel-header {
+  align-items: flex-start !important;
+  margin-bottom: 12px !important;
+}
+
+.inspector-heading-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.inspector-index-inline {
+  align-self: flex-start;
+  margin: 0 !important;
+}
+
+.inspector-score-inline {
+  margin-top: 0 !important;
+  align-self: flex-start;
+}
+
+.detail-topline {
+  display: none !important;
+}
+
+/* 3. Inspector blocks: reduce spacing more aggressively */
+.sentence-detail {
+  gap: 8px !important;
+}
+
+.sentence-detail .detail-sentence-card {
+  margin-bottom: 0 !important;
+}
+
+.sentence-detail .detail-meta-grid {
+  gap: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+.sentence-detail .detail-block {
+  margin-top: 8px !important;
+  padding-top: 0 !important;
+}
+
+.sentence-detail .detail-block + .detail-block {
+  margin-top: 8px !important;
+}
+
+.sentence-detail .detail-block-title {
+  margin: 0 0 5px !important;
+}
+
+.sentence-detail .claim-list,
+.sentence-detail .claim-cards,
+.sentence-detail .evidence-cards {
+  gap: 7px !important;
+}
+
+/* 4. Claim tags inside inspector: move them down to vertical center */
+.sentence-detail .claim-card {
+  padding: 12px !important;
+}
+
+.sentence-detail .claim-card-top {
+  align-items: center !important;
+  margin-bottom: 10px !important;
+}
+
+.sentence-detail .claim-card-tags {
+  align-items: center !important;
+  gap: 7px !important;
+  margin-top: 8px !important;
+}
+
+.sentence-detail .claim-card-tags .badge,
+.sentence-detail .claim-card-tags .type-tag,
+.sentence-detail .claim-card-tags .mini-tag {
+  transform: translateY(4px);
+}
+
+/* 5. Signals: push signal values lower from title */
+.signal-grid > .signal-card {
+  padding-top: 16px !important;
+  gap: 18px !important;
+}
+
+.signal-grid .signal-title {
+  margin-bottom: 0 !important;
+}
+
+.signal-grid .signal-tags {
+  margin-top: 8px !important;
+  padding-top: 2px !important;
+}
+
+@media (max-width: 800px) {
+  .check-input-card {
+    padding-top: 62px !important;
+  }
+
+  .prompt-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .prompt-actions .button,
+  .prompt-actions .ghost-button {
+    width: 100%;
+  }
+
+  .inspector-panel-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+
+/* === Check page status UI fix V5 === */
+
+/* 1. Select and saving status on the same vertical level */
+.check-input-card {
+  padding: 18px !important;
+}
+
+.check-input-head {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 360px) 1fr auto;
+  align-items: center !important;
+  gap: 16px;
+  margin-bottom: 14px !important;
+}
+
+.check-input-head .analysis-status-card {
+  position: static !important;
+  justify-self: end;
+  align-self: center;
+  margin: 0 !important;
+}
+
+.check-model-field {
+  width: 100%;
+}
+
+.check-model-field label,
+.check-model-field > div > label {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+}
+
+.check-model-field .custom-select,
+.check-model-field .select-selected {
+  margin: 0 !important;
+}
+
+.check-model-field .select-selected {
+  min-height: 42px;
+}
+
+/* 2. Non-selectable placeholder in dropdown */
+.select-item-placeholder {
+  cursor: default;
+  color: #9aa4b1;
+  background: transparent;
+  border: 1px solid transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.select-item-placeholder:hover {
+  color: #9aa4b1;
+  background: transparent;
+  border-color: transparent;
+}
+
+/* 3. Larger report header and summary text */
+.result-header-badges .meta-pill {
+  font-size: 15px !important;
+  padding: 9px 14px !important;
+  min-height: 36px;
+}
+
+.summary-label {
+  font-size: 15px !important;
+}
+
+.summary-value {
+  font-size: 32px !important;
+}
+
+.summary-footnote {
+  font-size: 14px !important;
+}
+
+/* 4. Full-width centered hallucination type/status tags */
+.summary-card .summary-tags,
+.compact-summary-tags {
+  width: 100%;
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.summary-card .summary-tags .type-tag,
+.compact-summary-tags .type-tag {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 40px;
+  padding: 10px 14px;
+  font-size: 15px !important;
+  line-height: 1.25;
+  justify-content: center !important;
+  text-align: center !important;
+  align-items: center !important;
+}
+
+.detail-meta-value .type-tag,
+.detail-meta-value .badge,
+.detail-meta-value .badge-neutral,
+.detail-meta-value .badge-danger,
+.detail-meta-value .badge-success {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 34px;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.sentence-chip-meta .type-tag,
+.sentence-chip-meta .badge,
+.sentence-chip-meta .badge-neutral,
+.sentence-chip-meta .badge-danger,
+.sentence-chip-meta .badge-success {
+  min-width: 100%;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* 5. Explanation text closer to "Пояснение" */
+.detail-block-title {
+  margin-bottom: 6px !important;
+}
+
+.detail-block-title + .detail-paragraph,
+.detail-block-title + p,
+.detail-block .detail-paragraph:first-of-type {
+  margin-top: 0 !important;
+}
+
+.detail-paragraph {
+  margin-top: 0 !important;
+}
+
+/* Keep evidence simple */
+.evidence-card {
+  white-space: pre-wrap;
+}
+
+/* Three external-check statuses: old uncertain is shown as not confirmed */
+.badge-neutral {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: var(--line-2);
+}
+
+@media (max-width: 800px) {
+  .check-input-head {
+    grid-template-columns: 1fr;
+  }
+
+  .check-input-head .analysis-status-card {
+    justify-self: start;
+  }
+}
+
+
+/* === Check page form and tag size fix V6 === */
+
+/* Верхние теги отчета: умеренный размер */
+.result-header-badges .meta-pill,
+.result-header-badges .meta-pill-danger,
+.result-header-badges .meta-pill-success {
+  font-size: 13px !important;
+  padding: 7px 11px !important;
+  min-height: 32px !important;
+}
+
+/* Сводные карточки: не слишком крупно */
+.summary-label {
+  font-size: 14px !important;
+}
+
+.summary-value {
+  font-size: 28px !important;
+}
+
+.summary-footnote {
+  font-size: 13px !important;
+}
+
+/* Наиболее вероятные типы: по всей ширине, но текст не гигантский */
+.summary-card .summary-tags .type-tag,
+.compact-summary-tags .type-tag {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 34px !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* В карте предложений тип и статус НЕ растягиваются на всю строку */
+.sentence-chip-meta .type-tag,
+.sentence-chip-meta .badge,
+.sentence-chip-meta .badge-neutral,
+.sentence-chip-meta .badge-danger,
+.sentence-chip-meta .badge-success,
+.sentence-chip-meta .sentence-flag,
+.sentence-chip-meta .sentence-score {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* В инспекторе можно оставлять широкие рамки, но только внутри detail-meta */
+.detail-meta-value .type-tag,
+.detail-meta-value .badge,
+.detail-meta-value .badge-neutral,
+.detail-meta-value .badge-danger,
+.detail-meta-value .badge-success {
+  width: 100% !important;
+}
+
+
+/* === Check page clear button and save tag alignment fix V7 === */
+
+/* Кнопка "Очистить" должна быть доступна, если есть текст или выбрана модель.
+   Логика disabled исправлена в PromptForm.jsx. */
+
+/* Верх формы: правый край тега сохранения на одной линии с правым краем текстового поля */
+.check-input-card {
+  position: relative;
+}
+
+.check-input-head {
+  grid-template-columns: minmax(260px, 360px) 1fr auto !important;
+  width: 100%;
+}
+
+.check-input-head .analysis-status-card {
+  justify-self: end !important;
+  align-self: center !important;
+  margin-right: 0 !important;
+}
+
+.prompt-panel,
+.prompt-panel .textarea,
+.check-textarea {
+  width: 100%;
+}
+
+/* На мобильных оставляем тег слева, чтобы он не ломал сетку */
+@media (max-width: 800px) {
+  .check-input-head .analysis-status-card {
+    justify-self: start !important;
+  }
+}
+
+
+/* === Check page clear and status alignment fix V8 === */
+
+/* Верхняя строка формы: селект слева, тег сохранения строго по правому краю
+   той же внутренней области, что и textarea. */
+.check-input-card {
+  position: relative !important;
+  padding: 18px !important;
+}
+
+.check-input-head {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 16px !important;
+  margin: 0 0 14px 0 !important;
+}
+
+.check-model-field {
+  flex: 0 1 360px !important;
+  width: min(360px, 100%) !important;
+  min-width: 260px !important;
+}
+
+.check-input-head .analysis-status-card {
+  position: static !important;
+  margin: 0 0 0 auto !important;
+  justify-self: auto !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+}
+
+.prompt-panel {
+  width: 100% !important;
+}
+
+.prompt-panel .textarea,
+.check-textarea {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Кнопка очистки активна, если есть текст или выбрана модель.
+   Логика исправлена в PromptForm.jsx. */
+
+@media (max-width: 800px) {
+  .check-input-head {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+
+  .check-model-field {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-basis: auto !important;
+  }
+
+  .check-input-head .analysis-status-card {
+    margin-left: 0 !important;
+    align-self: flex-start !important;
+  }
+}
+
+
+/* === Clear model and select placeholder fix V9 === */
+
+/* Placeholder в поле модели должен выглядеть как placeholder textarea */
+.select-selected.select-is-placeholder {
+  color: #a8b1bd !important;
+  font-weight: 400 !important;
+}
+
+/* Выбранная модель должна быть обычным текстом, не бледным */
+.select-selected.select-has-value {
+  color: var(--text) !important;
+  font-weight: 400 !important;
+}
+
+/* Placeholder внутри выпадающего списка: бледный и невыбираемый */
+.select-item-placeholder {
+  cursor: default !important;
+  color: #a8b1bd !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  font-weight: 400 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.select-item-placeholder:hover {
+  color: #a8b1bd !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Старое правило делало любое значение селекта бледным. Перебиваем его. */
+.check-model-field .select-selected.select-has-value {
+  color: var(--text) !important;
+}
+
+.check-model-field .select-selected.select-is-placeholder {
+  color: #a8b1bd !important;
+}
+
+
+/* === Clear model fix V10 === */
+
+/* Модель теперь сбрасывается из AnalyzePage через clearSelectedModel.
+   ModelSelector перемонтируется по key={selectedModel || "empty-model"}. */
+
+.select-selected.select-is-placeholder {
+  color: #a8b1bd !important;
+  font-weight: 400 !important;
+}
+
+.select-selected.select-has-value {
+  color: var(--text) !important;
+  font-weight: 400 !important;
+}
+
+.select-item-placeholder {
+  cursor: default !important;
+  color: #a8b1bd !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  font-weight: 400 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.select-item-placeholder:hover {
+  color: #a8b1bd !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+
+/* === Sentence inspector badge size fix V11 === */
+
+/* В инспекторе предложения тип галлюцинации и статус внешней проверки
+   должны быть по размеру текста, а не растягиваться на весь контейнер. */
+.sentence-detail .detail-meta-value .type-tag,
+.sentence-detail .detail-meta-value .badge,
+.sentence-detail .detail-meta-value .badge-neutral,
+.sentence-detail .detail-meta-value .badge-danger,
+.sentence-detail .detail-meta-value .badge-success {
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 5px 9px !important;
+  align-self: flex-start !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+}
+
+/* Сам блок значения не должен принудительно растягивать внутреннюю рамку. */
+.sentence-detail .detail-meta-value {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+
+/* === Archive filters V13 === */
+
+/* Saved check question */
+.saved-check-page {
+  padding-top: 22px;
+}
+
+.saved-question-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.saved-question-title {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.saved-question-text {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+/* Archive stats */
+.archive-stats-grid {
+  margin-top: 0;
+}
+
+.archive-stat-card {
+  min-height: 94px;
+  padding: 14px 16px;
+}
+
+.archive-stat-card span {
+  font-size: 12px !important;
+  line-height: 1.25;
+}
+
+.archive-stat-card strong {
+  margin-top: 6px !important;
+  font-size: 20px !important;
+  line-height: 1.15;
+}
+
+/* Archive cards */
+.archive-clickable-row {
+  cursor: pointer;
+}
+
+.archive-clickable-row:hover {
+  border-color: #bfc8d2;
+  background: #fcfdfe;
+}
+
+.archive-clickable-row:focus-visible {
+  outline: 3px solid rgba(35, 75, 109, 0.16);
+  outline-offset: 2px;
+}
+
+/* Modal filters */
+.filter-modal {
+  width: min(980px, 100%);
+}
+
+.filter-grid {
+  align-items: start;
+}
+
+.range-filter-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.filter-field {
+  gap: 6px;
+}
+
+.filter-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 520;
+  line-height: 1.25;
+}
+
+.filter-is-placeholder,
+.filter-field .input::placeholder {
+  color: #a8b1bd !important;
+  font-weight: 400 !important;
+}
+
+.filter-has-value {
+  color: var(--text) !important;
+  font-weight: 400 !important;
+}
+
+/* Custom select copied from model selector logic */
+.custom-filter-field {
+  position: relative;
+}
+
+.filter-custom-select {
+  width: 100%;
+  min-height: 40px;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 42px;
+}
+
+.filter-custom-select.select-is-placeholder {
+  color: #a8b1bd !important;
+  font-weight: 400 !important;
+}
+
+.filter-custom-select.select-has-value {
+  color: var(--text) !important;
+  font-weight: 400 !important;
+}
+
+.filter-clear {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: var(--surface-3);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.filter-select-items {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+  z-index: 260;
+  max-height: 250px;
+  overflow: auto;
+}
+
+.filter-select-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-check {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  flex: 0 0 auto;
+}
+
+.filter-check-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.select-item-placeholder {
+  cursor: default !important;
+  color: #a8b1bd !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  font-weight: 400 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.select-item-placeholder:hover {
+  color: #a8b1bd !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Range blocks */
+.range-field {
+  display: grid;
+  gap: 6px;
+}
+
+.range-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.range-divider {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Custom calendar */
+.calendar-field {
+  position: relative;
+}
+
+.calendar-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 280;
+  width: 290px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.calendar-head {
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.calendar-head button {
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.calendar-head strong {
+  text-align: center;
+  font-size: 14px;
+}
+
+.calendar-week,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-week span {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+
+.calendar-day {
+  min-height: 32px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.calendar-day:disabled {
+  cursor: default;
+  opacity: 0;
+}
+
+.calendar-day:not(:disabled):hover {
+  background: var(--surface-3);
+}
+
+.calendar-day-active {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+
+/* Info icon with tooltip */
+.filter-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: help;
+}
+
+.filter-info-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 300;
+  width: min(270px, 72vw);
+  transform: translateX(-50%);
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--text);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.filter-info:hover .filter-info-tooltip,
+.filter-info:focus .filter-info-tooltip {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .range-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-popover {
+    width: min(290px, calc(100vw - 46px));
+  }
+
+  .archive-stat-card {
+    min-height: auto;
+  }
+}
+
+
+/* === Archive filters V14 fixes === */
+
+.icon-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  font-size: 20px !important;
+}
+
+.filter-info {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  border-color: #cbd3dc !important;
+  background: #f7f9fb !important;
+  color: var(--accent) !important;
+  font-size: 11px !important;
+  font-family: ui-serif, Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  transform: translateY(-1px);
+}
+
+.date-range-field {
+  grid-column: span 2;
+}
+
+.date-range-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.date-range-inputs .calendar-field {
+  min-width: 0;
+}
+
+.date-range-inputs .calendar-field > .filter-label-row {
+  display: none;
+}
+
+.date-range-inputs .filter-custom-select {
+  min-height: 40px;
+}
+
+.filter-custom-select:disabled {
+  cursor: not-allowed !important;
+  background: var(--surface-2) !important;
+  color: #a8b1bd !important;
+  border-color: var(--line-2) !important;
+  opacity: 1 !important;
+}
+
+.filter-custom-select:disabled::after {
+  color: #a8b1bd !important;
+}
+
+.filter-custom-select:disabled .filter-clear {
+  display: none;
+}
+
+.range-field .filter-label-row,
+.date-range-field .filter-label-row {
+  min-height: 18px;
+}
+
+.range-filter-grid .range-field {
+  min-width: 0;
+}
+
+.filter-select-item.selected {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: var(--accent) !important;
+}
+
+.filter-select-item:not(.selected):hover {
+  background: var(--surface-3) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+@media (max-width: 760px) {
+  .date-range-field {
+    grid-column: span 1;
+  }
+
+  .date-range-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .date-range-inputs .range-divider {
+    display: none;
+  }
+}
+
+
+/* === Archive filters V15 blank page fix === */
+
+.filter-modal {
+  max-height: min(86vh, 860px);
+  overflow: auto;
+}
+
+.modal-layer {
+  z-index: 240;
+}
+
+.filter-select-items,
+.calendar-popover {
+  z-index: 320;
+}
+
+
+/* === Archive filters V16 blank page fix === */
+
+/* Страховка: окно фильтров всегда прокручивается, а вложенные попапы выше модального слоя. */
+.filter-modal {
+  max-height: min(86vh, 860px);
+  overflow: auto;
+}
+
+.filter-select-items,
+.calendar-popover {
+  z-index: 320;
+}
+
+
+/* === Archive filters V17 UI fix === */
+
+/* 1. Крестик закрытия: рисуем символ отдельно, чтобы не зависеть от базовой линии шрифта */
+.modal-head .icon-button {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+}
+
+.modal-head .icon-button::before {
+  content: "×";
+  display: block;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+/* 2. Диапазоны вероятности и уверенности теперь вводятся в процентах.
+   Конвертация в 0..1 выполняется в HistoryFilters.jsx. */
+.range-field input[type="number"] {
+  appearance: textfield;
+}
+
+.range-field input[type="number"]::-webkit-outer-spin-button,
+.range-field input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 3. Кнопки внизу фильтров: слева, правильный порядок, одинаковая высота */
+.filter-actions.modal-actions {
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.filter-actions.modal-actions .button,
+.filter-actions.modal-actions .ghost-button {
+  min-width: 132px !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+
+/* === Archive filters V18 sort direction required === */
+
+.filter-sort-notice {
+  margin: 6px 0 0;
+  width: fit-content;
+}
+
+.filter-custom-select.select-is-placeholder:not(:disabled) {
+  color: #a8b1bd !important;
+}
+
+.filter-custom-select:disabled {
+  cursor: not-allowed !important;
+}
+
+
+/* === Archive filters V19 sort/apply fix === */
+
+/* Текст подсказки не курсивом */
+.filter-info-tooltip {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+/* Крестик очистки внутри селектов строго по центру круга */
+.filter-clear {
+  position: absolute !important;
+  right: 34px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  font-size: 0 !important;
+  text-align: center !important;
+}
+
+.filter-clear::before {
+  content: "×";
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+/* Если направление сортировки не выбрано, кнопка применения просто неактивна */
+.filter-actions.modal-actions .button:disabled,
+.filter-actions.modal-actions .ghost-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* === Archive filters V20 clear cross alignment fix === */
+
+/* Крестик очистки больше не зависит от символа × и базовой линии шрифта.
+   Он рисуется двумя линиями, поэтому во всех полях стоит одинаково по центру круга. */
+.filter-clear {
+  position: absolute !important;
+  right: 34px !important;
+  top: 50% !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  display: block !important;
+  background: var(--surface-3) !important;
+  color: var(--muted) !important;
+  transform: translateY(-50%) !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  text-indent: -999px !important;
+}
+
+.filter-clear::before,
+.filter-clear::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 8px !important;
+  height: 1.5px !important;
+  border-radius: 999px !important;
+  background: currentColor !important;
+  transform-origin: center !important;
+}
+
+.filter-clear::before {
+  transform: translate(-50%, -50%) rotate(45deg) !important;
+}
+
+.filter-clear::after {
+  transform: translate(-50%, -50%) rotate(-45deg) !important;
+}
+
+.filter-clear:hover {
+  background: #e4e8ee !important;
+  color: var(--text) !important;
+}
+
+/* На всякий случай убираем влияние старого правила с текстовым символом. */
+.filter-clear > * {
+  display: none !important;
+}
+
+
+/* === Archive filters V21 calendar fix === */
+
+/* Календарь открывается вверх, чтобы его не приходилось искать прокруткой вниз */
+.calendar-popover-up,
+.calendar-popover {
+  top: auto !important;
+  bottom: calc(100% + 8px) !important;
+  left: 0 !important;
+  width: 330px !important;
+}
+
+/* Ручной ввод даты: явно видно, где год, месяц и день */
+.calendar-manual-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 0.9fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.calendar-manual-row label {
+  display: grid;
+  gap: 4px;
+}
+
+.calendar-manual-row span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.calendar-manual-row .input {
+  min-height: 34px;
+  padding: 7px 9px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Выбор месяца и года внутри календаря */
+.calendar-head-selects {
+  grid-template-columns: 30px 1fr 30px !important;
+  margin-bottom: 10px;
+}
+
+.calendar-month-year-selects {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(82px, 0.7fr);
+  gap: 6px;
+}
+
+.calendar-month-year-selects .input {
+  min-height: 32px;
+  padding: 6px 8px;
+  font-size: 12px;
+  background: var(--surface);
+}
+
+.calendar-head-selects > button {
+  min-height: 32px !important;
+}
+
+/* Если поле находится в верхней части экрана, попап все равно остается поверх контента */
+.date-range-inputs .calendar-field {
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  .calendar-popover-up,
+  .calendar-popover {
+    width: min(330px, calc(100vw - 46px)) !important;
+    left: 0 !important;
+  }
+
+  .calendar-manual-row {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+
+/* === Archive filters V22 calendar month/year custom selects === */
+
+/* Месяц и год внутри календаря теперь используют кастомный селект,
+   визуально такой же, как остальные выпадающие списки фильтров. */
+.calendar-month-year-selects {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.25fr) minmax(86px, 0.75fr) !important;
+  gap: 6px !important;
+  align-items: center !important;
+}
+
+.calendar-mini-select {
+  position: relative;
+  min-width: 0;
+}
+
+.calendar-mini-select .filter-custom-select {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 6px 30px 6px 9px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+.calendar-mini-select .filter-custom-select::after {
+  right: 10px !important;
+  font-size: 14px !important;
+}
+
+.calendar-mini-select .filter-custom-select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-mini-select-items {
+  top: calc(100% + 5px) !important;
+  left: 0 !important;
+  right: auto !important;
+  min-width: 100% !important;
+  max-height: 190px !important;
+  overflow: auto !important;
+  z-index: 360 !important;
+}
+
+.calendar-mini-select-items .filter-select-item {
+  min-height: 30px !important;
+  padding: 7px 9px !important;
+  font-size: 12px !important;
+}
+
+/* Убираем старые стили для native select внутри календаря, чтобы они не конфликтовали. */
+.calendar-month-year-selects > select,
+.calendar-month-year-selects .input:not(input) {
+  display: none !important;
+}
+
+
+/* === Archive filters V23 date range validation === */
+
+/* Диапазон дат автоматически поддерживается валидным:
+   дата начала не может быть позже даты окончания. */
+.date-range-field .filter-custom-select.select-has-value {
+  color: var(--text) !important;
+}

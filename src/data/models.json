@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "id": "llama3",
+      "name": "LLaMA 3"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral"
+    },
+    {
+      "id": "phi3",
+      "name": "Phi-3"
+    }
+  ]
+}
